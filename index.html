@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>6 Basketball Picks (Size 5 · 27.5")</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --pick: #16a34a;
+    --pick-hover: #15803d;
+    --pick-soft: #dcfce7;
+    --pick-text: #166534;
+    --pill-bg: #e2e8f0;
+    --pill-text: #334155;
+    --pill-active-bg: #0f172a;
+    --pill-active-text: #ffffff;
+    --bar-bg: rgba(15, 23, 42, 0.96);
+    --bar-text: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f19;
+      --card: #151c2c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263147;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --pick: #22c55e;
+      --pick-hover: #4ade80;
+      --pick-soft: #14532d;
+      --pick-text: #bbf7d0;
+      --pill-bg: #1e293b;
+      --pill-text: #cbd5e1;
+      --pill-active-bg: #f1f5f9;
+      --pill-active-text: #0f172a;
+      --bar-bg: rgba(30, 41, 59, 0.98);
+      --bar-text: #f8fafc;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 14px 104px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0 22px;
+  }
+  .filter-btn {
+    appearance: none;
+    border: none;
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .filter-btn.active {
+    background: var(--pill-active-bg);
+    color: var(--pill-active-text);
+  }
+  .filter-btn:active {
+    transform: scale(0.96);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 580px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+  }
+  .card.selected {
+    border-color: var(--pick);
+    box-shadow: 0 8px 24px rgba(22, 163, 74, 0.18);
+  }
+  .card.hidden {
+    display: none;
+  }
+  .img-stage {
+    position: relative;
+    background: #ffffff;
+    height: 260px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  @media (max-width: 580px) {
+    .img-stage {
+      height: 280px;
+    }
+  }
+  .img-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 750;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .card.selected .num {
+    background: var(--pick);
+    color: #ffffff;
+  }
+  .badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .badge-outdoor { background: #dbeafe; color: #1e40af; }
+  .badge-both { background: #f3e8ff; color: #6b21a8; }
+  .badge-light { background: #fef3c7; color: #92400e; }
+  .picked-ribbon {
+    display: none;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pick);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 750;
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    white-space: nowrap;
+  }
+  .card.selected .picked-ribbon {
+    display: inline-block;
+  }
+  .info {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .title {
+    font-size: 16.5px;
+    font-weight: 750;
+    line-height: 1.28;
+    color: var(--text);
+    margin: 0;
+  }
+  .price {
+    font-size: 15px;
+    font-weight: 750;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  .note {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pick-btn {
+    flex: 1;
+    appearance: none;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .pick-btn:hover {
+    background: var(--accent-hover);
+  }
+  .pick-btn:active {
+    transform: scale(0.98);
+  }
+  .card.selected .pick-btn {
+    background: var(--pick);
+    color: #ffffff;
+  }
+  .card.selected .pick-btn:hover {
+    background: var(--pick-hover);
+  }
+  @media (prefers-color-scheme: dark) {
+    .pick-btn {
+      color: #0b0f19;
+    }
+    .card.selected .pick-btn {
+      color: #052e16;
+    }
+  }
+  .store-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .store-link:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
+  .pick-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: 836px;
+    margin: 0 auto;
+    background: var(--bar-bg);
+    color: var(--bar-text);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    z-index: 20;
+  }
+  .pick-bar.visible {
+    display: flex;
+  }
+  .pick-bar-text {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .pick-bar-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+    display: block;
+  }
+  .pick-bar-name {
+    font-weight: 750;
+  }
+  .pick-bar-btns {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .bar-btn {
+    appearance: none;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bar-copy {
+    background: #22c55e;
+    color: #052e16;
+  }
+  .bar-clear {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Pick Your Basketball!</h1>
+      <p class="sub">All 6 are Size 5 (27.5") for outdoor or indoor/outdoor play. Tap your favorite!</p>
+      <div class="filters" role="group" aria-label="Filter basketballs">
+        <button class="filter-btn active" data-filter="all">All (6)</button>
+        <button class="filter-btn" data-filter="both">Indoor / Outdoor (4)</button>
+        <button class="filter-btn" data-filter="outdoor">Outdoor Rubber (2)</button>
+        <button class="filter-btn" data-filter="lighter">15% Lighter (1)</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <article class="card" data-id="1" data-name="#1 — Wilson Caitlin Clark Envision (White &amp; Sky Blue)" data-tags="outdoor">
+        <div class="img-stage" role="button" tabindex="0" aria-label="Select #1 Wilson Caitlin Clark Envision">
+          <span class="num">#1</span>
+          <span class="badge badge-outdoor">Outdoor</span>
+          <img src="images/01.png" alt="Wilson Caitlin Clark Envision White and Sky Blue 27.5 basketball" loading="eager">
+          <span class="picked-ribbon">★ My Pick!</span>
+        </div>
+        <div class="info">
+          <div class="title-row">
+            <h2 class="title">Wilson Caitlin Clark Envision (White &amp; Sky Blue)</h2>
+            <span class="price">$27.95</span>
+          </div>
+          <p class="note">White and sky-blue "Dream Big" signature design with tough rubber made for concrete.</p>
+          <div class="actions">
+            <button class="pick-btn" type="button">Pick #1</button>
+            <a class="store-link" href="https://www.wilson.com/en-us/products/caitlin-clark-envision-basketball-wz30224" target="_blank" rel="noopener noreferrer">Wilson →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="2" data-name="#2 — Wilson Caitlin Clark Oasis (Mint / Blue / White)" data-tags="both">
+        <div class="img-stage" role="button" tabindex="0" aria-label="Select #2 Wilson Caitlin Clark Oasis">
+          <span class="num">#2</span>
+          <span class="badge badge-both">Indoor / Outdoor</span>
+          <img src="images/02.png" alt="Wilson Caitlin Clark WNBA Oasis Mint Blue White 27.5 basketball" loading="eager">
+          <span class="picked-ribbon">★ My Pick!</span>
+        </div>
+        <div class="info">
+          <div class="title-row">
+            <h2 class="title">Wilson Caitlin Clark Oasis (Mint / Blue / White)</h2>
+            <span class="price">$49.95</span>
+          </div>
+          <p class="note">Pastel mint, blue, and white WNBA edition with a softer, grippier composite cover.</p>
+          <div class="actions">
+            <button class="pick-btn" type="button">Pick #2</button>
+            <a class="store-link" href="https://www.wilson.com/en-us/products/caitlin-clark-wnba-oasis-basketball-wz20264" target="_blank" rel="noopener noreferrer">Wilson →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="3" data-name="#3 — Baden Limitless (Pink)" data-tags="both">
+        <div class="img-stage" role="button" tabindex="0" aria-label="Select #3 Baden Limitless Pink">
+          <span class="num">#3</span>
+          <span class="badge badge-both">Indoor / Outdoor</span>
+          <img src="images/03.png" alt="Baden Limitless Pink 27.5 basketball" loading="lazy">
+          <span class="picked-ribbon">★ My Pick!</span>
+        </div>
+        <div class="info">
+          <div class="title-row">
+            <h2 class="title">Baden Limitless (Pink)</h2>
+            <span class="price">$29.99</span>
+          </div>
+          <p class="note">Bright pink cushioned composite cover with deep channels for an easy grip.</p>
+          <div class="actions">
+            <button class="pick-btn" type="button">Pick #3</button>
+            <a class="store-link" href="https://www.badensports.com/products/baden-limitless-basketballs" target="_blank" rel="noopener noreferrer">Baden →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="4" data-name="#4 — Spalding Rookie Gear Soft Grip (Multi-Color)" data-tags="both lighter">
+        <div class="img-stage" role="button" tabindex="0" aria-label="Select #4 Spalding Rookie Gear Soft Grip">
+          <span class="num">#4</span>
+          <span class="badge badge-light">15% Lighter</span>
+          <img src="images/04.jpg" alt="Spalding Rookie Gear Soft Grip Multi-Color 27.5 basketball" loading="lazy">
+          <span class="picked-ribbon">★ My Pick!</span>
+        </div>
+        <div class="info">
+          <div class="title-row">
+            <h2 class="title">Spalding Rookie Gear Soft Grip (Multi-Color)</h2>
+            <span class="price">$19.99</span>
+          </div>
+          <p class="note">15% lighter so it's easier to shoot high! Soft sponge-rubber cover in bright rainbow panels.</p>
+          <div class="actions">
+            <button class="pick-btn" type="button">Pick #4</button>
+            <a class="store-link" href="https://www.spalding.com/p/rookie-gear-soft-grip-youth-indoor-outdoor-basketball/SPA0091" target="_blank" rel="noopener noreferrer">Spalding →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="5" data-name="#5 — Baden Crossover (Black &amp; Neon Green)" data-tags="both">
+        <div class="img-stage" role="button" tabindex="0" aria-label="Select #5 Baden Crossover Black and Neon Green">
+          <span class="num">#5</span>
+          <span class="badge badge-both">Indoor / Outdoor</span>
+          <img src="images/05.png" alt="Baden Crossover Black and Neon Green 27.5 basketball" loading="lazy">
+          <span class="picked-ribbon">★ My Pick!</span>
+        </div>
+        <div class="info">
+          <div class="title-row">
+            <h2 class="title">Baden Crossover (Black &amp; Neon Green)</h2>
+            <span class="price">$26.99</span>
+          </div>
+          <p class="note">Bold black-and-lime composite leather with soft tack grip (also comes in Black/Orange and Blue/White/Red).</p>
+          <div class="actions">
+            <button class="pick-btn" type="button">Pick #5</button>
+            <a class="store-link" href="https://www.badensports.com/products/crossover-basketball" target="_blank" rel="noopener noreferrer">Baden →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="6" data-name="#6 — Baden Pro32 (Classic Orange)" data-tags="outdoor">
+        <div class="img-stage" role="button" tabindex="0" aria-label="Select #6 Baden Pro32 Classic Orange">
+          <span class="num">#6</span>
+          <span class="badge badge-outdoor">Outdoor</span>
+          <img src="images/06.png" alt="Baden Pro32 Classic Orange 27.5 basketball" loading="lazy">
+          <span class="picked-ribbon">★ My Pick!</span>
+        </div>
+        <div class="info">
+          <div class="title-row">
+            <h2 class="title">Baden Pro32 (Classic Orange)</h2>
+            <span class="price">$12.99</span>
+          </div>
+          <p class="note">Classic orange outdoor rubber ball—also comes in Purple, Blue, Pink, Green, Red, and Black.</p>
+          <div class="actions">
+            <button class="pick-btn" type="button">Pick #6</button>
+            <a class="store-link" href="https://www.badensports.com/products/pro32-basketball" target="_blank" rel="noopener noreferrer">Baden →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="pick-bar" id="pickBar" role="status" aria-live="polite">
+    <div class="pick-bar-text">
+      <span class="pick-bar-label">My Pick</span>
+      <span class="pick-bar-name" id="pickName"></span>
+    </div>
+    <div class="pick-bar-btns">
+      <button class="bar-btn bar-copy" id="copyBtn" type="button">Copy</button>
+      <button class="bar-btn bar-clear" id="clearBtn" type="button">Clear</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'basketball-pick-v1';
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const pickBar = document.getElementById('pickBar');
+    const pickName = document.getElementById('pickName');
+    const copyBtn = document.getElementById('copyBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    let selectedId = '';
+    try {
+      selectedId = localStorage.getItem(STORAGE_KEY) || '';
+    } catch {}
+
+    function renderSelection() {
+      let activeCard = null;
+      cards.forEach(card => {
+        const isSel = card.dataset.id === selectedId;
+        card.classList.toggle('selected', isSel);
+        const btn = card.querySelector('.pick-btn');
+        btn.textContent = isSel ? '★ Picked!' : 'Pick #' + card.dataset.id;
+        if (isSel) activeCard = card;
+      });
+      if (activeCard) {
+        pickName.textContent = activeCard.dataset.name;
+        pickBar.classList.add('visible');
+      } else {
+        pickBar.classList.remove('visible');
+      }
+    }
+
+    function togglePick(id) {
+      selectedId = (selectedId === id) ? '' : id;
+      try {
+        if (selectedId) {
+          localStorage.setItem(STORAGE_KEY, selectedId);
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      } catch {}
+      renderSelection();
+    }
+
+    cards.forEach(card => {
+      const id = card.dataset.id;
+      card.querySelector('.pick-btn').addEventListener('click', () => togglePick(id));
+      const stage = card.querySelector('.img-stage');
+      stage.addEventListener('click', () => togglePick(id));
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          togglePick(id);
+        }
+      });
+    });
+
+    clearBtn.addEventListener('click', () => togglePick(selectedId));
+
+    copyBtn.addEventListener('click', async () => {
+      if (!pickName.textContent) return;
+      try {
+        await navigator.clipboard.writeText('Basketball pick: ' + pickName.textContent);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      } catch {
+        copyBtn.textContent = 'Shown above';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      }
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const tags = (card.dataset.tags || '').split(' ');
+          card.classList.toggle('hidden', filter !== 'all' && !tags.includes(filter));
+        });
+      });
+    });
+
+    renderSelection();
+  </script>
+</body>
+</html>
